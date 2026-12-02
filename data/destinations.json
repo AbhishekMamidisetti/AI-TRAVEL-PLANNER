@@ -1,0 +1,42 @@
+[
+  {
+    "name":"Goa","aliases":["panaji","panjim","old goa","goa india"],"region":"India","lat":15.49,"lon":73.83,"rates":[1200,650,450],
+    "places":[["Miramar Beach",15.4817,73.8075,0],["Fontainhas",15.497,73.833,0],["Basilica of Bom Jesus",15.5008,73.9116,0],["Aguada Fort",15.4921,73.7737,300],["Candolim Beach",15.5185,73.762,0],["Immaculate Conception Church",15.4994,73.8287,0]],
+    "restaurants":[["Café Tato",15.4986,73.8293,220],["Viva Panjim",15.4967,73.8319,450],["Ritz Classic Panjim",15.4985,73.8274,480]]
+  },
+  {
+    "name":"Jaipur","aliases":["pink city","jaipur india"],"region":"India","lat":26.92,"lon":75.82,"rates":[1100,550,340],
+    "places":[["Hawa Mahal exterior",26.9239,75.8267,0],["Amber Fort",26.9855,75.8513,200],["Jantar Mantar",26.9248,75.8246,200],["Jal Mahal viewpoint",26.9533,75.8462,0],["Bapu Bazaar",26.9172,75.8233,0],["Albert Hall Museum",26.9117,75.8195,150]],
+    "restaurants":[["Lassiwala on MI Road",26.9166,75.8139,120],["LMB",26.9212,75.8266,400],["Rawat Mishtan Bhandar",26.9197,75.8006,180]]
+  },
+  {
+    "name":"Manali","aliases":["manali india"],"region":"India","lat":32.24,"lon":77.19,"rates":[1300,600,500],
+    "places":[["Hadimba Devi Temple",32.2484,77.1781,0],["Old Manali",32.2533,77.1764,0],["Mall Road",32.2435,77.1894,0],["Vashisht Temple",32.2637,77.1877,0],["Van Vihar",32.2405,77.1887,100],["Solang Valley",32.3167,77.1574,0]],
+    "restaurants":[["Johnson’s Café",32.247,77.187,450],["Café 1947",32.286,77.181,550],["Dylan’s Toasted & Roasted",32.2528,77.177,300]]
+  },
+  {
+    "name":"Kerala","aliases":["kochi","cochin","fort kochi","kerala india"],"region":"India · Kochi base","lat":9.966,"lon":76.25,"rates":[1300,650,400],
+    "places":[["Chinese Fishing Nets",9.9681,76.2423,0],["Fort Kochi Beach",9.9673,76.2379,0],["Mattancherry Palace",9.957,76.2594,50],["Jew Town",9.956,76.2594,0],["Santa Cruz Basilica",9.965,76.2428,0],["Marine Drive",9.9764,76.2752,0]],
+    "restaurants":[["Kashi Art Café",9.9664,76.2429,450],["Fort House Restaurant",9.9678,76.249,600],["Dal Roti",9.9632,76.2405,350]]
+  },
+  {
+    "name":"Delhi","aliases":["new delhi","delhi india","ncr"],"region":"India","lat":28.61,"lon":77.21,"rates":[1400,650,300],
+    "places":[["India Gate",28.6129,77.2295,0],["Lodhi Garden",28.5931,77.2197,0],["Humayun’s Tomb",28.5933,77.2507,400],["Qutub Minar",28.5244,77.1855,400],["Chandni Chowk",28.656,77.231,0],["Lotus Temple",28.5535,77.2588,0]],
+    "restaurants":[["Karim’s near Jama Masjid",28.6497,77.2332,500],["Andhra Bhavan Canteen",28.6186,77.2309,250],["Indian Coffee House",28.6308,77.2168,220]]
+  },
+  {
+    "name":"Hyderabad","aliases":["secunderabad","hyderabad india"],"region":"India","lat":17.39,"lon":78.49,"rates":[1200,600,340],
+    "places":[["Charminar",17.3616,78.4747,100],["Laad Bazaar",17.3619,78.472,0],["Golconda Fort",17.3833,78.4011,300],["Hussain Sagar promenade",17.4211,78.4703,0],["Salar Jung Museum",17.3715,78.4802,100],["Birla Mandir",17.4062,78.4691,0]],
+    "restaurants":[["Nimrah Café",17.3618,78.4746,140],["Shah Ghouse Tolichowki",17.3974,78.4144,380],["Paradise Secunderabad",17.4419,78.4861,450]]
+  },
+  {
+    "name":"Paris","aliases":["paris france"],"region":"France","lat":48.8566,"lon":2.3522,"rates":[7500,2200,1000],
+    "places":[["Trocadéro Eiffel Tower viewpoint",48.8629,2.287,0],["Louvre Museum",48.8606,2.3376,3200],["Tuileries Garden",48.8638,2.327,0],["Luxembourg Gardens",48.8462,2.3372,0],["Sacré-Cœur Basilica",48.8867,2.3431,0],["Notre-Dame exterior",48.853,2.3499,0]],
+    "restaurants":[["Bouillon Chartier Grands Boulevards",48.8719,2.3432,1900],["L’As du Fallafel",48.8574,2.3588,1100],["Du Pain et des Idées",48.871,2.3639,650]]
+  },
+  {
+    "name":"Dubai","aliases":["dubai uae"],"region":"United Arab Emirates","lat":25.2048,"lon":55.2708,"rates":[4600,1500,850],
+    "places":[["Dubai Mall",25.1975,55.2799,0],["Dubai Fountain promenade",25.1953,55.2752,0],["Al Fahidi Historical Neighbourhood",25.2635,55.3007,0],["Dubai Gold Souk",25.2697,55.298,0],["JBR Beach",25.078,55.133,0],["Dubai Frame",25.2354,55.3004,1450]],
+    "restaurants":[["Ravi Restaurant Satwa",25.2216,55.2761,650],["Al Ustad Special Kabab",25.2596,55.2986,950],["Arabian Tea House Al Fahidi",25.2629,55.3002,1350]]
+  }
+]

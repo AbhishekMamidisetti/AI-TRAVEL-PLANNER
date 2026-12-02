@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roamly | Plan your next trip</title>
+  <meta name="description" content="Build a trip around your budget. Explore places, find local food, and save an itinerary you can share.">
+  <meta property="og:title" content="Roamly | Plan your next trip">
+  <meta property="og:description" content="Build a day-by-day itinerary around your budget.">
+  <meta property="og:image" content="/images/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Roamly AI Travel Planner on an evergreen background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#153c31">
+  <link rel="icon" href="/images/roamly.svg" type="image/svg+xml">
+  <script src="/js/theme.js"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/product.css">
+  <script defer src="/leaflet/leaflet.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="/"><img src="/images/roamly.svg" width="34" height="34" alt=""> roamly<span>.</span></a>
+      <nav aria-label="Main navigation"><a href="/">Explore</a><a href="/trips">My Trips</a><a href="/about">About</a></nav>
+      <button class="icon-button secondary" id="theme" type="button" aria-label="Switch colour theme"></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="home" hidden>
+      <div class="hero landing">
+        <div id="hero-slides" class="hero-art"></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy"><p class="eyebrow">AI TRAVEL PLANNER</p><h1>The world <br>is your next move<span>.</span></h1>
+            <p>Find the places worth going, the food worth stopping for, and a plan that fits your budget.</p>
+            <a href="#popular" class="hero-link">Explore destinations <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+          </div>
+          <form id="plan-form" class="card planner">
+            <h2>Plan your trip</h2>
+            <label for="destination">Destination</label>
+            <div class="search-row">
+              <input id="destination" name="destination" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matches" autocomplete="off" placeholder="Try Jaipur or Paris" minlength="2" maxlength="100" required>
+              <button id="search" type="button" class="secondary" aria-label="Search OpenStreetMap"><i data-lucide="search" aria-hidden="true"></i><span>Search</span></button>
+              <ul id="matches" role="listbox" hidden></ul>
+            </div>
+            <p id="search-status" class="small muted" role="status" hidden></p>
+            <div class="budget-label"><label for="budget">Group budget (INR)</label><output id="budget-value" for="budget budget-range">₹12,000</output></div>
+            <input id="budget-range" aria-label="Adjust group budget" type="range" min="500" max="100000" step="500" value="12000">
+            <input id="budget" name="budget" type="number" min="500" max="5000000" value="12000" required>
+            <div class="two">
+              <div><label for="days">Days</label><input id="days" name="days" type="number" min="1" max="14" value="3" required></div>
+              <div><label for="travellers">Travellers</label><input id="travellers" name="travellers" type="number" min="1" max="10" value="2" required></div>
+            </div>
+            <fieldset><legend>Travel style</legend><div class="chips">
+              <label><input name="style" type="radio" value="budget" checked><span>Budget</span></label>
+              <label><input name="style" type="radio" value="comfort"><span>Comfort</span></label>
+              <label><input name="style" type="radio" value="luxury"><span>Luxury</span></label>
+            </div></fieldset>
+            <p class="small muted">Covers the group’s stay, meals, local transport and activities.</p>
+            <p id="plan-status" role="status" class="notice" hidden></p>
+            <button class="primary full" type="submit">Build my itinerary <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+          </form>
+        </div>
+      </div>
+      <section class="wrap section" id="popular">
+        <p class="eyebrow">FIND YOUR NEXT STOP</p><h2>Popular destinations</h2>
+        <div id="destinations" class="photo-grid" aria-busy="true"></div>
+      </section>
+      <section class="wrap section reveal">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li class="card"><i data-lucide="map-pin" aria-hidden="true"></i><h3>Pick a destination</h3><p>Choose a popular guide or find a new city.</p></li>
+          <li class="card"><i data-lucide="wallet" aria-hidden="true"></i><h3>Set your budget</h3><p>Add your group size, how long you’re staying, and your travel style.</p></li>
+          <li class="card"><i data-lucide="route" aria-hidden="true"></i><h3>Make it yours</h3><p>Move stops around, save the trip, and share it with your group.</p></li>
+        </ol>
+      </section>
+      <section class="wrap section reveal"><h2>See the whole trip before you go</h2><div class="bento">
+        <article class="card"><i data-lucide="map" aria-hidden="true"></i><h3>See every stop on the map</h3><p>Switch to split view to follow the itinerary and map side by side.</p></article>
+        <article class="card"><i data-lucide="pie-chart" aria-hidden="true"></i><h3>Know where the money goes</h3><p>See what’s allocated to stay, food, transport, and activities.</p></article>
+        <article class="card"><i data-lucide="bookmark" aria-hidden="true"></i><h3>Keep your plans together</h3><p>Save your itineraries and return to them from My Trips.</p></article>
+      </div></section>
+      <section class="wrap section reveal"><div class="card carousel"><p class="eyebrow">EXAMPLE TRAVEL SCENARIOS</p>
+        <div id="scenario" aria-live="polite"></div>
+        <div class="actions"><button class="secondary icon-button" id="prev-scenario" type="button" aria-label="Previous example"><i data-lucide="arrow-left" aria-hidden="true"></i></button><button class="secondary icon-button" id="next-scenario" type="button" aria-label="Next example"><i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+      </div></section>
+      <section class="wrap section reveal"><div class="cta"><h2>Where are you going next?</h2><a class="button primary" href="#plan-form">Plan a trip <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></section>
+    </section>
+    <section id="results" hidden>
+      <p id="result-status" role="status" class="wrap notice" hidden></p>
+      <div id="result-content" hidden>
+        <header class="hero trip-hero"><div id="trip-cover" class="hero-art"></div><div class="wrap hero-content"><p id="trip-region" class="eyebrow"></p><h1 id="trip-title"></h1><p id="trip-summary"></p></div></header>
+        <div class="summary-shell"><div class="wrap summary-bar"><div id="trip-metrics"></div><div class="actions">
+          <button id="save" class="primary" type="button">Save trip</button>
+          <button id="share" class="secondary" type="button"><i data-lucide="share-2" aria-hidden="true"></i> Share</button>
+          <button id="print" class="secondary" type="button"><i data-lucide="printer" aria-hidden="true"></i> PDF</button>
+        </div></div></div>
+        <div class="wrap page">
+          <nav class="anchors" aria-label="Itinerary sections"><a href="#overview">Overview</a><a href="#day-section">Itinerary</a><a href="#place-section">Places</a><a href="#food-section">Food</a><a href="#map-panel">Map</a><a href="#budget-section">Budget</a></nav>
+          <section id="overview" class="section"><h2>Trip overview</h2><p>Travel to the destination is separate. Confirm prices and opening hours before you go.</p><p id="budget-note" class="notice" hidden></p></section>
+          <div id="workspace" class="workspace">
+            <section id="day-section" class="section"><div class="section-heading"><h2>Itinerary</h2><button id="split" class="secondary" type="button" aria-pressed="false">Split view</button></div><div id="itinerary"></div></section>
+            <section id="map-panel" class="section"><h2>Trip map</h2><div id="map" aria-label="Map of the itinerary" tabindex="0"></div><p id="map-status" class="muted small">Numbered pins indicate the first day a venue appears. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p></section>
+          </div>
+          <section id="place-section" class="section"><h2>Places to visit</h2><div id="places" class="photo-grid"></div></section>
+          <section id="food-section" class="section"><h2>Food and restaurants</h2><p class="muted">Suggested restaurants are optional. Meal costs are per person.</p><div id="restaurants" class="photo-grid"></div></section>
+          <section id="budget-section" class="section"><h2>Budget breakdown</h2><div class="card budget-layout"><div class="chart-area"><canvas id="budget-chart" aria-label="Cost allocation chart" role="img"></canvas></div><dl id="costs"></dl></div></section>
+        </div>
+      </div>
+    </section>
+    <section id="trips" class="wrap page" hidden><p class="eyebrow">YOUR COLLECTION</p><h1>My Trips</h1><p class="muted">Open an itinerary, share it with your group, or remove it from this planner.</p><p id="trips-status" role="status" class="notice" hidden></p><div id="trip-list" class="photo-grid"></div></section>
+    <section id="about" class="wrap page readable" hidden><p class="eyebrow">ABOUT THE PROJECT</p><h1>About Roamly</h1><div class="card"><h2>A clearer way to plan a trip</h2><p>Roamly is a B.Tech project that puts your budget, itinerary, and map in one place. Gemini helps assemble trips, and eight built-in guides work without an AI key.</p><p>Map data comes from OpenStreetMap, and venue photos include credits when available. The budget is a planning estimate. Saved and shared trips can be opened by anyone with access to this instance and the link.</p><a class="button primary" href="/">Plan a trip</a></div></section>
+    <section id="contact" class="wrap page readable" hidden><p class="eyebrow">GET IN TOUCH</p><h1>Contact</h1><form id="contact-form" class="card"><h2>Share feedback</h2><p>Messages are saved for the project owner to review. Leave out personal details.</p><label for="message">Message</label><textarea id="message" rows="6" minlength="10" maxlength="2000" required></textarea><button class="primary">Send feedback</button><p id="contact-status" role="status" class="notice" hidden></p></form></section>
+    <section id="missing" class="wrap page readable" hidden><p class="eyebrow">404</p><h1>Page not found</h1><p>Check the address or return to the trip planner.</p><a class="button primary" href="/">Back to Roamly</a></section>
+    <noscript><p class="wrap notice">Enable JavaScript to use the trip planner.</p></noscript>
+  </main>
+  <footer><div class="wrap footer"><a class="brand" href="/">roamly<span>.</span></a><div class="actions"><a href="/contact">Contact</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div></div></footer>
+  <dialog id="loading" aria-labelledby="loading-title"><div class="loader-mark"><i data-lucide="compass" aria-hidden="true"></i></div><h2 id="loading-title">Building your itinerary</h2><p id="loading-step" role="status"></p><progress aria-label="Planning in progress"></progress></dialog>
+  <div id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
