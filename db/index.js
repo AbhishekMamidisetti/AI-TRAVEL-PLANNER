@@ -1,8 +1,13 @@
 'use strict';
 const fs = require('node:fs');
+const { tmpdir } = require('node:os');
 const path = require('node:path');
 const Database = require('better-sqlite3');
-const storage = process.env.TRAVEL_STORAGE || path.join(__dirname, '..', 'storage');
+// Vercel functions can write only to their temporary filesystem.
+const defaultStorage = process.env.VERCEL === '1'
+  ? path.join(tmpdir(), 'roamly-storage')
+  : path.join(__dirname, '..', 'storage');
+const storage = process.env.TRAVEL_STORAGE || defaultStorage;
 fs.mkdirSync(storage, { recursive: true });
 const db = new Database(path.join(storage, 'trips.sqlite'));
 db.pragma('journal_mode = WAL');

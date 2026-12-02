@@ -92,6 +92,10 @@ Only the backend reads provider keys. Keep `.env` private. Search autocomplete u
 
 [Render Blueprint reference](https://render.com/docs/blueprint-spec) · [Free service limitations](https://render.com/docs/free)
 
+## Deploy to Vercel
+
+Import the repository as an Express project on Node.js 22. Leave `TRAVEL_STORAGE` unset so SQLite uses the writable temporary directory. Vercel instances do not share that directory, and it can be cleared on cold starts. Saved trips, share links, and draft signatures are therefore best-effort on Vercel. Prefer the Render setup above when you need a single running instance.
+
 ## Known limitations
 
 - Free API quotas and internet availability affect live search, map tiles, photos, and Gemini. Built-in itineraries remain available without provider keys. When photos fail, the UI shows a category fallback.
